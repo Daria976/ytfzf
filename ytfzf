@@ -20,13 +20,12 @@ YTFZF_VERSION="git-2077.0857c74"
 : "${YTFZF_CUSTOM_SCRAPERS_DIR:=$YTFZF_CONFIG_DIR/scrapers}"
 
 : "${YTFZF_SYSTEM_ADDON_DIR:=/usr/local/share/ytfzf/addons}"
-
 : "${YTFZF_TEMP_DIR:="${TMPDIR:-/tmp}"/ytfzf-$(id -u)}"
 
 : "${YTFZF_LOGFILE:=}"
 
 if [ "$YTFZF_LOGFILE" ] && { [ "$__is_fzf_preview" -eq 1 ] || [ "$__is_submenu" -eq 1 ]; }; then
-	printf "[%s]\n==============\nSubmenu: %d\nFzf Preview: %d\n==============\n" "$(date)" "$__is_submenu" "$__is_fzf_preview" >>"${YTFZF_LOGFILE}"
+	printf "[%s]\n\nSubmenu: %d\nFzf Preview: %d\n\n" "$(date)" "$__is_submenu" "$__is_fzf_preview" >>"${YTFZF_LOGFILE}"
 elif [ "${YTFZF_LOGFILE}" ]; then
 	: >"${YTFZF_LOGFILE}"
 fi
@@ -427,9 +426,9 @@ on_post_set_vars___ytfzf__() {
 
 	source_scrapers
 
-	print_debug "${new_line}=============${new_line}VARIABLE DUMP${new_line}============="
+	print_debug "${new_line}${new_line}VARIABLE DUMP${new_line}"
 	print_debug "$(set)"
-	print_debug "${new_line}============${new_line}END VAR DUMP${new_line}============"
+	print_debug "${new_line}${new_line}END VAR DUMP${new_line}"
 }
 #}}}
 
@@ -3790,8 +3789,16 @@ done
 #}}}
 # vim: foldmethod=marker:shiftwidth=4:tabstop=4
 
+ HEAD
 # Branch2 change A
 
 # Branch2 change B
 
 # Branch2 change C
+
+# Branch1 change 1
+
+# Branch1 change 2
+
+# Branch1 change 3
+ branch1
